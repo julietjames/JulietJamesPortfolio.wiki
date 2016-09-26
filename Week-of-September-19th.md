@@ -8,3 +8,4 @@ Today I worked on organizing my github portfolio differently, and then I continu
 Today I worked on combining the UIs for the motion machine and pneumatic arm so that they can be accessed through one UI.
 
 ##9/23/16
+Today I fixed problems I was having with the hardware code for the motion machine, and checked that the UI is completely functional for the motion machine. I worked on the UI for the pneumatic arm, and found out that the hardware or the UI has  problems that I am going to fix on Monday.
