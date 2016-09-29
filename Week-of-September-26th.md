@@ -11,4 +11,4 @@ https://www.youtube.com/watch?v=tg6VXOIXkLk
 https://www.youtube.com/watch?v=fovdPQ4YmeE
 
 ##9/29/16
-Just no.
+Today I added the slider for the motion machine to my hardware and UI code.
