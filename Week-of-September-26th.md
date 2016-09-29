@@ -3,3 +3,9 @@ I worked on making the hardware and UI code for the pneumatic arm functional. I 
 
 ##9/27/16
 I figured out why my Pneumatic Arm UI was not working properly with the hardware code, and finished the UI for it. Then I made the combined UI for both machines.
+
+##9/28/16
+Today I listened to the lecture on ball checking, and then worked on adding a dial to my pneumatic arm code so that the position of the pneumatic arm can be controlled with the dial instead of just automatically moving to high or low tower. I also added three videos to my DPEA YouTube account, and posted them as unlisted. Here are the links to the videos:
+https://www.youtube.com/watch?v=7iivq_RI-G8
+https://www.youtube.com/watch?v=tg6VXOIXkLk
+https://www.youtube.com/watch?v=fovdPQ4YmeE
