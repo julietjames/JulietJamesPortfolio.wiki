@@ -9,3 +9,6 @@ Today I listened to the lecture on ball checking, and then worked on adding a di
 https://www.youtube.com/watch?v=7iivq_RI-G8  
 https://www.youtube.com/watch?v=tg6VXOIXkLk  
 https://www.youtube.com/watch?v=fovdPQ4YmeE
+
+##9/29/16
+Just no.
