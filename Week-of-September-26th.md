@@ -12,3 +12,6 @@ https://www.youtube.com/watch?v=fovdPQ4YmeE
 
 ##9/29/16
 Today I added the slider for the motion machine to my hardware and UI code. I spent a while trying to fix an error with the UI code, but found out that I was just missing a curly brace in order for the slider to show up on the UI.
+
+##9/30/16
+Today I added the admin button, and started working on the info button.
