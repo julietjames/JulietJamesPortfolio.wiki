@@ -1,1 +1,1 @@
-hi
+[Week of October 3rd](https://github.com/julietjames/JulietJamesPortfolio/wiki/Week-of-October-3rd)
