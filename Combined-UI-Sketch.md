@@ -16,11 +16,13 @@ var CosoleOpeningScene;
 var ConsoleInstructionScene;
 
 var logo; // Image to be used as slider knob
+var infoImg;
 
 // This function would preload any images used by p5
 // You can see an example of this in the Console 4 or 10 code
 function preload() {
 	logo = loadImage("/libs/images/sphere.png");
+	infoImg = loadImage("/libs/images/infoButton.png");
 }
 
 // This is one of the first functions that gets called when you load the interface
@@ -57,7 +59,7 @@ function setup() {
  stage.addScene("PneumaticMenuScene", this.PneumaticMenuScene);
  
   
-  MenuScene = new ButtonsScene("Choose Game", "LET'S START!", menuButtonNames, menuButtonActions, null, null, null, {size:50, leading:50});
+  MenuScene = new ButtonsScene("Choose Game", "LET'S START!", menuButtonNames, menuButtonActions, homeAction, null, null, null, {size:50, leading:50});
   stage.addScene("MenuScene", MenuScene);
   
   ConsoleOpeningScene = new ConsoleOpeningScene(openingAction);
@@ -148,7 +150,7 @@ function homeToMenuSceneAction() {
   } catch(e) {
     console.log("no reset function");
   }
-  stage.transitionTo('ConsoleOpeningScene');
+  stage.transitionTo('MenuScene');
 }
 
 //All these are needed to handle touch/mouse events properly
