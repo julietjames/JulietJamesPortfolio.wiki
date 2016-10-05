@@ -14,4 +14,4 @@ https://www.youtube.com/watch?v=fovdPQ4YmeE
 Today I added the slider for the motion machine to my hardware and UI code. I spent a while trying to fix an error with the UI code, but found out that I was just missing a curly brace in order for the slider to show up on the UI.
 
 ##9/30/16
-Today I added the admin button, and started working on the info button.
+Today I added the admin button to my combined UI sketch, and started working on the info button. I encountered quite a few errors with the admin button before I was able to get it to work, and because of one of the errors I learned that the order of some lines of code does matter in your setup because otherwise one line might try to reference another line that has not yet been declared.
