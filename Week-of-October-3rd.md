@@ -166,3 +166,15 @@ window.mousePressed = stage.mousePressed.bind(stage);
 window.mouseDragged = stage.mouseDragged.bind(stage);
 window.mouseReleased = stage.mouseReleased.bind(stage);
 ```
+
+##10/5/16
+I went on the second trip to San Fransisco, which left today after school. We stopped for dinner in Paso Robles, and didn't get to the hotel until around 10:30pm.
+
+#10/6/16
+Today we went to Autodesk Gallery, and learned about the various programs Autodesk has, and how these programs are used in different industries. Autodesk programs are used to design/create many things, including cars, buildings, and special effects in movies (like Avatar). We also got to use one of Autodesk's programs while we were there because there was a workshop where we all got to design a chair on the computers they have there. Next we went to the Exploratorium, which was really fun because there were so many interesting things to see and do there.Then we went to the Golden Gate bridge and got to walk around for a little while, before going to get dinner, and then heading back to the hotel.
+
+##10/7/17
+Today we went to the Walt Disney Family Museum, and git to learn about the progression of Disney throughout Walt Disney's life, from when animation was first invented, to the creation of Disneyland. We then got to make our own stop-motion animations in small groups, which was really fun. After that we went to Astro Studios and got to hear about how they work with other companies to come up with design ideas for different products. We also got to see the workspace they have at Astro Studios, which was interesting because of how open and modern it is. Then we went to SAP international, and got given a tour of their offices while listening to someone talk about what it is they do there. Lastly we went to the Computer History Museum, which was really interesting, however I was so tired by this point that I found it difficult to focus for long enough to read about that all the different things were in the museum. I would definitely like to go back to that museum sometime when I have more energy. 
+
+##10/8/16
+This was the last day of the trip so we packed up the bus, and then went to the SFMOMA. I saw a lot of cool pieces of art there, and I especially like one exhibit that was a room with a strobe light and a textured metal that looked like it was made of water because of how the light reflected off of it. Then we went to the Musée Mécanique, where I sat outside with some other people partly because of how crowded it was inside where all the arcade games were, partly because you had to pay to play the games, and also because I wanted to watch the planes that were flying before the Blue Angels show. Then we watched the Blue Angels perform before heading home. We didn't get back to DP until around 11:30pm because we stopped for dinner in Gilroy. The whole trip was really fun and I am so happy that I got to go on it.
