@@ -648,3 +648,106 @@ ControlPanelPneumaticArm.prototype.infoButtonAction = function(){
     this.infoButton.enable();
  }
 ```
+
+```c++
+//////////////////////////////////////////////////////////
+//                  Motion Machine Code                 //
+//                    by Juliet James                   //
+//                   September 2, 2016                  //
+//////////////////////////////////////////////////////////
+
+#include "SpeedyStepper.h" //Including the type SpeedyStepper
+#include "RCServo.h" //Including the Servo of the gate
+#include "states.h" //Including the states file
+namespace MOTIONMACHINE {
+	SpeedyStepper cartStepper; //Red cart
+	RCServo gateServo; //Gate
+
+	int motorPin = 3; //Pin at which the steps are connected to board
+	int gateServoPin = 28; //Pin at which the gate is connected to board
+	int homeLimitSwitchPin = 29; //Pin at which the limit switch is connected to board
+	int homeSensor = 25; //Pin at which the home sensor is connected to board
+	int maxDistance = 305; //Setting the maximum distance the cart will move up the track
+	int speedInMillimeters = 20; //Setting the speed of the cart
+	int accelerationInMillimeters = 10; //Setting acceleration of the cart
+	int portPin = 1; //Pin at which the stepper motor is connected to board
+	void setup() {
+	  // put your setup code here, to run once:
+	  pinMode (homeSensor, INPUT_PULLUP);
+	  cartStepper.connectToPort(portPin);
+	  cartStepper.enableStepper(); //Enables the stepper motor
+	  cartStepper.setStepsPerMillimeter(25*4); //25 steps per millimeter
+	  cartStepper.setSpeedInMillimetersPerSecond(speedInMillimeters); //20 millimeters per second
+	  cartStepper.setAccelerationInMillimetersPerSecondPerSecond(accelerationInMillimeters);
+	  gateServo.connectToPin(gateServoPin, 600, 2200, -1);
+	  cartStepper.moveToHomeInMillimeters(-1, speedInMillimeters, maxDistance, homeLimitSwitchPin); //Starts by moving the cart to home
+	}
+
+	void loop() {
+	  // allows the position of the cart to be controlled using a slider
+	  if(stepperPosition.changed){
+	  cartStepper.setupMoveInMillimeters(stepperPosition.value);
+	  stepperPosition.changed = false;
+  }
+  cartStepper.processMovement();
+}
+
+//making the events in separate voids allows them to be called individually so the user can control them
+	void events::closeGate() {
+	  gateServo.setMoveToServoPosition(-1, 40);
+	}
+	//Opens the gate
+	void events::openGate() {
+	  gateServo.setMoveToServoPosition(1, 40);
+	  delay(2000);
+	  tablet::events::finishAction();
+	}
+	
+	//Runs the stairs
+	void events::moveSteps() {
+	  pinMode (motorPin, OUTPUT);
+	  digitalWrite (motorPin, HIGH);
+	}
+	
+	//Turns stairs off
+	void events::stepsOff() {
+	  digitalWrite (motorPin, LOW);
+	}
+
+	//Moves the cart up the track
+	void events::moveRailUp() {
+	  cartStepper.moveToPositionInMillimeters(229);
+	  tablet::events::finishAction();
+	  }
+
+	//Moves the cart down the track
+	void events::moveRailDown() {
+	  cartStepper.moveToPositionInMillimeters(0);
+	  tablet::events::finishAction();
+	}
+	
+	//Demos the whole motion machine sequentially 
+	void events::motionMachineDemo() {
+	if (digitalRead (homeSensor) == HIGH) {
+    moveSteps();
+    openGate();
+    delay (2500);
+    closeGate();
+  }
+// If sensor does not detect the ball, this code will run until the sensor detects the ball
+  if (digitalRead (homeSensor) == LOW)
+  {
+    moveRailDown();
+    moveRailUp();
+    moveSteps();
+    delay(3500);
+	stepsOff();
+    moveRailDown();
+    openGate();
+    delay (2500);
+    closeGate();
+  }
+  tablet::events::finishAction(); //Tells the UI to resume
+}
+}
+```
