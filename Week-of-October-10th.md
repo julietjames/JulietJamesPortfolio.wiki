@@ -751,3 +751,175 @@ namespace MOTIONMACHINE {
 }
 }
 ```
+
+```c++
+//////////////////////////////////////////////////////////
+//               Motion Pneumatic Arm Code              //
+//                    by Juliet James                   //
+//                   September 2, 2016                  //
+//////////////////////////////////////////////////////////
+#include "FlexyStepper.h"
+#include "RCServo.h"
+#include "states.h"
+namespace PNEUMATICARM {
+FlexyStepper armStepper; //declaring the type SpeedyStepper and naming it armStepper
+RCServo electromagnetServo;
+
+const int microstepping = 4;
+const int transmission = 2; // output of arm has 2:1 transmission ratio
+const float speedInRps = 0.25;//uses const float because the number has a decimal
+const float speedInRpss = 0.25;
+const float highTowerAngle = 86/360.0;//the angle of the high tower in relation to the home position 
+const float lowTowerAngle = 146/360.0;//the angle of the low tower in relation to the position 
+const int armMotionDelay = 1500;//setting the delay as an integer so it is easier to change
+const int electroMagnetDelay = 2000;
+
+const byte SHORT_SENSOR_PIN = 24;
+const byte TALL_SENSOR_PIN = 23;
+const byte HOME_SENSOR_PIN = 25;
+const byte ELECTROMAGNET_PIN = 60;
+const byte armPiston = 3;
+const byte connectPortPin = 2;
+float dialValue;
+bool moving = false;//check to see if the arm is moving so it knows when to return to home
+
+void setup() {
+  // put your setup code here, to run once:
+  pinMode(armPiston, OUTPUT);
+  armStepper.connectToPort(connectPortPin);//uses connectPortPin instead of a number becasue it makes it easier to read, and to change the port
+  armStepper.enableStepper();
+  armStepper.setStepsPerRevolution(200 * microstepping * transmission);
+  armStepper.setSpeedInRevolutionsPerSecond(speedInRps);
+  armStepper.setAccelerationInRevolutionsPerSecondPerSecond(speedInRpss);
+
+  electromagnetServo.connectToPin(ELECTROMAGNET_PIN, 1000, 2000, 0.0);//the 0.0 means that the electromagnet is off
+  pinMode(SHORT_SENSOR_PIN, INPUT_PULLUP);//allowing the sensor for the short tower to turn on
+  pinMode(TALL_SENSOR_PIN, INPUT_PULLUP);  
+  pinMode(HOME_SENSOR_PIN, INPUT_PULLUP);
+
+  // set our limit switches/proximity sensor pinModes
+  events::moveToHome();
+  
+
+
+}
+
+void loop() {
+  //if the dial is moved to a certain position then the arm will move to that position
+ if(stepperPosition.changed){
+	  dialValue = stepperPosition.value;
+	  dialValue = (dialValue - 135.0)/270.0;
+	  armStepper.setTargetPositionInRevolutions(dialValue);
+	  stepperPosition.changed = false;
+  }
+  armStepper.processMovement();
+
+}
+ 
+
+void events::moveToHome() {
+  // if the arm is down by default, lift it before moving
+  digitalWrite(armPiston, LOW);
+  armStepper.moveToHomeInRevolutions(-1, speedInRps, 1, HOME_SENSOR_PIN);
+
+}
+
+//Tells arm to move to wherever the dial is set to
+void moveArmInRevolutions(float revolutions)//is not an event because it's not an event you can call, but it is used in other events
+{
+  armStepper.moveToPositionInRevolutions(revolutions);
+}
+
+//Raises arm
+void events::raiseArm() {//making it such that the event raisearm can be called through CMD
+  digitalWrite(armPiston, LOW);
+  tablet::events::finishAction();
+}
+
+//Lowers arm
+void events::lowerArm() {
+  digitalWrite(armPiston, HIGH);
+  tablet::events::finishAction();
+}
+
+//Turns on the electromagnet
+void events::turnOnElectromagnet() {
+  electromagnetServo.setServoPosition(-1);
+  
+}
+
+//Turns off the electromagnet
+void events::turnOffElectromagnet() {
+  electromagnetServo.setServoPosition(0);
+}
+
+//Moves the ball from low to high tower
+void events::moveBallFromLowToHighTower() {
+  events::moveToHome(); 
+  moveArmInRevolutions(lowTowerAngle);
+  delay(armMotionDelay);
+  events::lowerArm();
+  events::turnOnElectromagnet();
+  delay(electroMagnetDelay);
+  events::raiseArm();
+  delay(armMotionDelay);
+  moveArmInRevolutions(highTowerAngle);
+  events::lowerArm();
+  delay(armMotionDelay);
+  turnOffElectromagnet();
+  events::raiseArm();
+  moveArmInRevolutions(0);
+  delay(armMotionDelay);
+  
+}
+
+//Moves ball from high tower to low tower
+void events::moveBallFromHighToLowTower() {
+  events::moveToHome();
+  events::raiseArm();
+  moveArmInRevolutions(highTowerAngle);
+  events::lowerArm();
+  turnOnElectromagnet();
+  delay(electroMagnetDelay);
+  events::raiseArm();
+  delay(armMotionDelay);
+  moveArmInRevolutions(lowTowerAngle);
+  events::lowerArm();
+  delay(armMotionDelay);
+  events::turnOffElectromagnet();
+  events::raiseArm();
+  delay(armMotionDelay);
+  moveArmInRevolutions(0);
+  delay(armMotionDelay);
+  
+}
+
+//Moves arm to high tower
+void events::moveToHighTower() {
+  events::raiseArm();
+  moveArmInRevolutions(highTowerAngle);
+  tablet::events::finishAction();
+}
+
+//Moves arm to low tower
+void events::moveToLowTower() {
+  events::raiseArm();
+  moveArmInRevolutions(lowTowerAngle);
+  tablet::events::finishAction();
+}
+
+//Runs the pneumatic arm demo
+void events::pneumaticArmDemo() {
+	if(digitalRead(TALL_SENSOR_PIN) == false && moving == false) 
+  {
+    moveBallFromHighToLowTower();
+  }
+  if(digitalRead(SHORT_SENSOR_PIN) == false && moving == false)
+  {
+    moveBallFromLowToHighTower();
+  }
+    tablet::events::finishAction();//Tells the UI to resume when the demo is finished
+}
+
+}
+```
