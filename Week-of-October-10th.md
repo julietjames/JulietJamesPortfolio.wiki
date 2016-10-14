@@ -175,3 +175,242 @@ window.mousePressed = stage.mousePressed.bind(stage);
 window.mouseDragged = stage.mouseDragged.bind(stage);
 window.mouseReleased = stage.mouseReleased.bind(stage);
 ```
+
+```javascript
+"use strict"; //This causes it to be executed in "strict" mode which prevents some unsafe syntax
+
+function ControlPanelMotionMachine() {
+	
+  /////////////////////////////// BASIC SETUP ///////////////////////////////
+	
+  Scene.call(this); //Necessary for all custom scenes calls the default Scene constructor
+  
+  attrs = {size:25, leading:25}; //Redefining the size of text for smaller text fields
+  
+  //Setting maximum variables
+  this.maxDistance = 200;
+  
+  //Creating the colorful "Mondrian" border and adding it to the scene
+  this.bgBorder = new BackgroundBorder();
+  this.addActor(this.bgBorder);
+  
+  //Creating and adding the HomeButton and giving it the homeAction defined in sketch.js
+  this.homeButton = new HomeButton(homeAction);
+  this.addActor(this.homeButton);
+  
+  //Creating and adding the InfoButton and giving it the infoButtonAction 
+  this.infoButton = new InfoButton(this.infoButtonAction.bind(this));
+  this.addActor(this.infoButton);
+  
+  //Creating and adding the title text
+  this.title = new Label(windowWidth/2, windowHeight*0.16, "Motion Machine", {size:70, leading:50});
+  this.addActor(this.title);
+  
+  
+  /////////////////////////////// BUTTONS /////////////////////////////////
+  
+  // Create custom buttons to add to scene using "Textbutton" constructor
+  // function TextButton(x pos, y pos, width, height, bgColor, text, textattrs, action, shape, nudge) {
+  
+  this.moveRailUp = new TextButton(
+                                    windowWidth*0.2 - 100, // x position
+									windowHeight*0.3 - 50, // y position
+									200, // width of button
+									100, // height of button
+									"purple", // color of button
+									"Move Cart Up", // text on button
+									attrs, // text attributes
+									this.moveRailUpAction.bind(this), // action to call
+									'rect'); // shape
+  this.addActor(this.moveRailUp); // Adds button "actor" to the scene
+  
+  this.moveRailDown = new TextButton(
+                                    windowWidth*0.2 - 100, // x position
+									windowHeight*0.5 - 50, // y position
+									200, // width of button
+									100, // height of button
+									"white", // color of button
+									"Move Cart Down", // text on button
+									attrs, // text attributes
+									this.moveRailDownAction.bind(this), // action to call
+									'rect'); // shape
+  this.addActor(this.moveRailDown); // Adds button "actor" to the scene
+  
+  this.moveSteps = new TextButton(
+                                    windowWidth*0.5 - 100, // x position
+									windowHeight*0.3 - 50, // y position
+									200, // width of button
+									100, // height of button
+									"white", // color of button
+									"Turn On Stairs", // text on button
+									attrs, // text attributes
+									this.moveStepsAction.bind(this), // action to call
+									'rect'); // shape
+  this.addActor(this.moveSteps); // Adds button "actor" to the scene
+ 
+ this.stepsOff = new TextButton(
+                                    windowWidth*0.5 - 100, // x position
+									windowHeight*0.5 - 50, // y position
+									200, // width of button
+									100, // height of button
+									"purple", // color of button
+									"Turn Off Stairs", // text on button
+									attrs, // text attributes
+									this.stepsOffAction.bind(this), // action to call
+									'rect'); // shape
+  this.addActor(this.stepsOff); // Adds button "actor" to the scene
+  
+  this.openGate = new TextButton(
+                                    windowWidth*0.8 - 100, // x position
+									windowHeight*0.3 - 50, // y position
+									200, // width of button
+									100, // height of button
+									"purple", // color of button
+									"Open Gate", // text on button
+									attrs, // text attributes
+									this.openGateAction.bind(this), // action to call
+									'rect'); // shape
+  this.addActor(this.openGate); // Adds button "actor" to the scene
+  
+  this.closeGate = new TextButton(
+                                    windowWidth*0.8 - 100, // x position
+									windowHeight*0.5 - 50, // y position
+									200, // width of button
+									100, // height of button
+									"white", // color of button
+									"Close Gate", // text on button
+									attrs, // text attributes
+									this.closeGateAction.bind(this), // action to call
+									'rect'); // shape
+  this.addActor(this.closeGate); // Adds button "actor" to the scene
+  
+  
+  
+  //////////////////////// SLIDER FIXED IMPLEMENTATION ////////////////////////
+  
+  // Creates custom slider buttons
+  // function Slider(x pos, y pos, width, min value of slider, max value of slider, default value where the button starts, action) {
+  var fixedSliderSize = windowWidth*0.5; 
+  this.fixedPositionSlider =  new Slider(
+                           windowWidth*0.15, // x position
+                           windowHeight*0.73, // y position
+                           fixedSliderSize, // size of slider
+                           0, // min value of slider
+                           229, // max value of slider
+                           0, // default value of slider
+                            this.fixedChangePosition.bind(this)); // action to call on slider change
+  this.fixedPositionSlider.sliderImage(logo); // "sliderImage" sets the image of the knob of the slider object
+  this.addActor(this.fixedPositionSlider); // adds slider to scene
+
+  
+  // Label adds text to a scene
+  // function Label(x pos, y pos, text, textattrs, width, height) 
+  this.fixedSlideLabel = new Label(
+                       windowWidth*0.4, // x position
+                       windowHeight*0.69, // y position
+                       "Position\n\n\n0mm                                         230mm", // text
+                       {size: windowWidth*0.03, leading: windowHeight*0.075}); // text attributes
+  this.addActor(this.fixedSlideLabel); // adds text to scene
+  
+
+  var startSceneButtons = ["Play Game","Demo"]; //Adding text to the menu scenes of the motion machine and pneumatic arm UIs
+  var startSceneButtonActions = [this.startMotionMachineButtonAction.bind(this),this.motionMachineDemo.bind(this) ]; //Adds the button action for the motion machine start scene
+  this.MotionMenuScene = new ButtonsScene("Play the Game or Demo!", null, startSceneButtons, startSceneButtonActions, homeToMenuSceneAction, null, null, {size:100, leading:50}); //adds the buttons and the text to the motion machine menu scene
+  stage.addScene("MotionMenuScene", this.MotionMenuScene); //Adds the motion machine menu scene
+  
+ manager.setEventHandler(MOTIONMACHINE.tablet.events.finishAction, this.finishAction.bind(this)); //Not gonna lie, I don't really get what this line does
+}
+
+_inherits(ControlPanelMotionMachine, Scene); // NECESSARY, DO NOT FORGET - PUT AT END OF CONSTRUCTOR
+
+///////////////////////////////// BUTTON SUB FUNCTIONS //////////////////////////////////
+
+//Transitions to the Motion Machine control panel
+ControlPanelMotionMachine.prototype.startMotionMachineButtonAction = function() {
+	stage.transitionTo('ControlPanelMotionMachine');
+  manager.changeState(STATE_MOTIONMACHINE); //Changes state to motion machine
+}
+
+//Makes the motion machine run its demo when this function is called through pressing a button
+ControlPanelMotionMachine.prototype.motionMachineDemo = function() {
+	console.log("callMotionMachineStartSceneDemoAction");
+  MOTIONMACHINE.master.events.motionMachineDemo(); //
+  stage.pause("Demoing Motion Machine");
+}
+
+////Allows the HW code to call finishAction when it is done performing an action, and then resumes the UI
+ControlPanelMotionMachine.prototype.finishAction = function() {
+	console.log("callMotionMachineFinishAction");
+  stage.resume();
+  stage.transitionTo('motionMachineSelect');
+}
+
+// Moves The Cart Up
+ControlPanelMotionMachine.prototype.moveRailUpAction = function() {
+	console.log("moveRailUpButtonPress");
+  MOTIONMACHINE.master.events.moveRailUp(); 
+  stage.pause("Moving Cart Up");
+}
+
+// Move The Cart Down
+ControlPanelMotionMachine.prototype.moveRailDownAction = function() {
+	console.log("moveRailDownButtonPress");
+  MOTIONMACHINE.master.events.moveRailDown();
+  stage.pause("Moving Cart Down");
+}
+
+// Turn On Steps
+ControlPanelMotionMachine.prototype.moveStepsAction = function() {
+	console.log("moveStepsButtonPress");
+  MOTIONMACHINE.master.events.moveSteps();
+}
+
+// Turn Off Stairs
+ControlPanelMotionMachine.prototype.stepsOffAction = function() {
+	console.log("stepsOffButtonPress");
+  MOTIONMACHINE.master.events.stepsOff();
+}
+
+// Open The Gate
+ControlPanelMotionMachine.prototype.openGateAction = function() {
+	console.log("openGateButtonPress");
+  MOTIONMACHINE.master.events.openGate();
+  stage.pause("Opening Gate");
+}
+
+// Close The Gate
+ControlPanelMotionMachine.prototype.closeGateAction = function() {
+	console.log("closeGateButtonPress");
+  MOTIONMACHINE.master.events.closeGate(); 
+}
+  
+  // This is what the slider does when it is called
+ControlPanelMotionMachine.prototype.fixedChangePosition = function(sliderValue) {
+	console.log("Current value of slider" + sliderValue);
+	manager.change(MOTIONMACHINE.master.values.stepperPosition, sliderValue);
+}
+
+//info about the game is displayed
+ControlPanelMotionMachine.prototype.infoButtonAction = function(){
+  console.log("info button clicked");
+  this.infoButton.disable();
+  var infoText ="The objective of this game is to move the \n \n \n ball up the ramp, allow it to roll to \n \n \n the steps before turning on the steps, \n \n \n and lastly open the gate to allow \n \n \n the ball to return to the starting position.";
+  this.infoPopup = new InfoButtonAction(infoText, this.infoAction.bind(this));
+  this.infoPopup.z = 10;
+  this.infoButtonSym = this.addActor(this.infoPopup);
+ }
+
+ //Tells the info button to disappear when the info scene is pressed
+  ControlPanelMotionMachine.prototype.infoAction = function() {
+    this.removeActor(this.infoButtonSym);
+    this.infoButtonSym = null;
+    console.log("info button disappear");
+    this.infoButton.enable();
+ }
+
+//This happens when the tablet event finishedAction() is called by the Arduino
+//It simply resumes the scene
+ControlPanelMotionMachine.prototype.finishedAction = function() {
+  stage.resume();
+}
+```
