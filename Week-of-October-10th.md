@@ -4,7 +4,13 @@ Today I worked on moving the demo scene sketches out of the combined UI file, an
 ##10/11/16
 Today I worked on testing all of the hardware code for the pneumatic arm through the UI, and finally got everything including the dial to work. Then I worked on making the demo loading scene functional, which took quite a long time as there were a number of different errors that needed to be fixed. I used the demo loading scene as an example for how to add loading scenes to the raise and lower arm, and the move to high/low tower commands, and was able to get it to work properly at first but then got an error that I ran out of time to fix. 
 
+##10/13/16
+Today I fixed the problems I was having with the loading scenes for the pneumatic arm actions, and then added loading scenes to the motion machine actions as well. I tested the slider for the motion machine, and found that the cart would only move half way up the ramp when the slider was all the way to the right. Mr. Tran helped me fix this problem, which was caused by the fact that I had called the function for the slider's action in half of two different ways. I needed to look in the functions library and find the type of function that I wanted to use and stick with one rather than combining pieces if both. The two options are to either have the code set a target position when the slider is moved, and not check the position of the slider until it reaches its target position, or have it set its target position and then continually check to see if the slider position has moved, and update its target position accordingly.
+ 
 ##10/14/16
+Today I finally finished my custom UI and got everything to work for the hardware code and the UI code! I'm really happy because I feel like I understand so much more of what I am doing now, which makes it more fun and interesting. The last thing I had to do today to finish was add the CAD model drawing of the motion machine and pneumatic arm to the UI, which I eventually figured out with help from other people. Here is a bunch of my hardware and UI code: 
+ 
+##Combined UI Sketch
 ```javascript
 'use strict'; //This causes it to be executed in "strict" mode which prevents some unsafe syntax
 
@@ -174,8 +180,9 @@ window.touchEnded = stage.touchEnded.bind(stage);
 window.mousePressed = stage.mousePressed.bind(stage);
 window.mouseDragged = stage.mouseDragged.bind(stage);
 window.mouseReleased = stage.mouseReleased.bind(stage);
-```
+```  
 
+##Control Panel Motion Machine
 ```javascript
 "use strict"; //This causes it to be executed in "strict" mode which prevents some unsafe syntax
 
@@ -413,8 +420,9 @@ ControlPanelMotionMachine.prototype.infoButtonAction = function(){
 ControlPanelMotionMachine.prototype.finishedAction = function() {
   stage.resume();
 }
-```
+```  
 
+##Control Panel Pneumatic Arm
 ```javascript
 "use strict"; //This causes it to be executed in "strict" mode which prevents some unsafe syntax
 
@@ -647,8 +655,9 @@ ControlPanelPneumaticArm.prototype.infoButtonAction = function(){
     console.log("info button disappear");
     this.infoButton.enable();
  }
-```
+```  
 
+##Motion Machine Hardware Code
 ```c++
 //////////////////////////////////////////////////////////
 //                  Motion Machine Code                 //
@@ -750,11 +759,12 @@ namespace MOTIONMACHINE {
   tablet::events::finishAction(); //Tells the UI to resume
 }
 }
-```
+```  
 
+##Pneumatic Arm Hardware Code
 ```c++
 //////////////////////////////////////////////////////////
-//               Motion Pneumatic Arm Code              //
+//                   Pneumatic Arm Code                 //
 //                    by Juliet James                   //
 //                   September 2, 2016                  //
 //////////////////////////////////////////////////////////
